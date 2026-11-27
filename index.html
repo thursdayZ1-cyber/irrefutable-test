@@ -3,9 +3,151 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Irrefutable Test</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
+    <header>
+        <button type="button" id="music-btn" aria-pressed="false">Play Calm Music</button>
+        <audio id="bg-music" src="calm-music.mp3" loop></audio>
+
+        <h1>Irrefutable Test</h1>
+        <p>The deadline for this irrefutable test is Friday, December 4th! Stay strong!</p>
+        <div role="timer" aria-live="off">
+        <div><time id="days">00</time> <span>Days</span></div>
+        <div><time id="hours">00</time> <span>Hours</span></div>
+        <div><time id="minutes">00</time> <span>Mins</span></div>
+        <div><time id="seconds">00</time> <span>Secs</span></div>
+        </div>
+    </header>
     
+    <main>
+        <section id="emergency-pause">
+            <button type="button" id="urge-btn">Thinking about texting him?</button>
+
+            <dialog id="urge-modal">
+                <h2>Pause Before You Text</h2>
+                <p>You already reached out several times: planning hangouts, discussing locations, and sending follow-up texts. He has too much information to be scared to reach out. Texting first right now only lowers your standards.</p>
+                <button type="button" id="close-modal-btn">I'll Hold the Line</button>
+            </dialog>
+        </section>
+
+        <section id="nightly-check-in-tracker">
+            <h2>Nightly Screenshot Check-In</h2>
+
+            <fieldset>
+                <legend>Check off each night after sending your chat screenshot (locks permanently once checked)</legend>
+
+                <div class="checkin-row">
+                    <input type="checkbox" id="sat" name="days" value="sat" data-date="2026-11-28">
+                    <label for="sat">Saturday, Nov 28</label>
+                    <small id="sat-time"></small>
+                </div>
+
+                <div class="checkin-row">
+                    <input type="checkbox" id="sun" name="days" value="sun" data-date="2026-11-29">
+                    <label for="sun">Sunday, Nov 29</label>
+                    <small id="sun-time"></small>
+                </div>
+
+                <div class="checkin-row">
+                    <input type="checkbox" id="mon" name="days" value="mon" data-date="2026-11-30">
+                    <label for="mon">Monday, Nov 30</label>
+                    <small id="mon-time"></small>
+                </div>
+
+                <div class="checkin-row">
+                    <input type="checkbox" id="tue" name="days" value="tue" data-date="2026-12-01">
+                    <label for="tue">Tuesday, Dec 1</label>
+                    <small id="tue-time"></small>
+                </div>
+
+                <div class="checkin-row">
+                    <input type="checkbox" id="wed" name="days" value="wed" data-date="2026-12-02">
+                    <label for="wed">Wednesday, Dec 2</label>
+                    <small id="wed-time"></small>
+                </div>
+
+                <div class="checkin-row">
+                    <input type="checkbox" id="thur" name="days" value="thur" data-date="2026-12-03">
+                    <label for="thur">Thursday, Dec 3</label>
+                    <small id="thur-time"></small>
+                </div>
+
+                <div class="checkin-row">
+                    <input type="checkbox" id="fri" name="days" value="fri" data-date="2026-12-04">
+                    <label for="fri">Friday, Dec 4</label>
+                    <small id="fri-time"></small>
+                </div>
+            </fieldset>
+        </section>
+
+        <section id="the-core-reasons">
+            <h2>Reasons to Not Break the Irrefutable Test</h2>
+
+            <details open>
+                <summary>1. Maintaining Self-Respect for Yourself</summary>
+                <ul>
+                    <li><strong>You’ve already reached out several times:</strong> Planning hangouts, discussing locations, and sending follow-up texts.</li>
+                    <li><strong>He has enough context:</strong> He has too much information to be scared to reach out. If he doesn’t, he does not care.</li>
+                    <li><strong>Health &amp; lifestyle red flags:</strong> He smokes weed despite having asthma and has a gambling problem (and loses on them).</li>
+                    <li><strong>Insensitive playful banter (2 times):</strong> He called you "trash" when you couldn't remember a name and again during charades. Even if he was nice at your study hangout, you don't subscribe to that.</li>
+                    <li><strong>Failing classes in his first semester:</strong> You do not want to deal with someone constantly stressed out about their grades.</li>
+                    <li><strong>You put in the travel effort:</strong> You even went over to his apartment for your study hangout. He hasn't had to put in real effort or plan anything for you yet.</li>
+                </ul>
+            </details>
+
+            <details>
+                <summary>2. Knowing Your Lifestyle</summary>
+                <ul>
+                    <li><strong>You are driven and busy:</strong> Managing full-time classes, working a job, campus organizations like Sustainable Solutions, and clubs like Fire Spinning.</li>
+                    <li><strong>Your energy is valuable:</strong> Your limited free time is far too valuable to spend chasing someone who doesn't match your effort.</li>
+                    <li><strong>Better priorities deserve your focus:</strong> Excelling in your studies, advancing at your job, and contributing to your clubs matter way more.</li>
+                </ul>
+            </details>
+
+            <details>
+                <summary>3. Additional Reasons</summary>
+                <ul>
+                    <li><strong>Don't force contact:</strong> Being forced to message someone you're not close to isn't worth risking him talking behind your back to friends about you being "annoying."</li>
+                    <li><strong>You already hung out:</strong> You have plenty to talk about. If someone genuinely wants to talk to you, they will reach out at least once.</li>
+                    <li><strong>Silence is your answer:</strong> If he still hasn't reached out after a hangout and days of texting, he isn't ready or interested in getting to know you.</li>
+                </ul>
+            </details>
+        </section>
+
+        <section id="the-initiation-rulebook">
+            <h2>What Counts vs. What Doesn't (The Rules)</h2>
+
+            <div class="rules-grid">
+                <article>
+                    <h3>Counts as Initiation (Green Light)</h3>
+                    <ul>
+                        <li><strong>Making concrete plans:</strong> Asking when you are free, suggesting a day or time, or following up on the proposed Friday hangout.</li>
+                        <li><strong>Starting an actual conversation:</strong> Asking a real question about your day, classes, or life and actually keeping the conversation going.</li>
+                        <li><strong>Consistent follow-through:</strong> Replying within a normal timeframe and matching your effort instead of letting the conversation die after two texts.</li>
+                    </ul>
+                </article>
+
+                <article>
+                    <h3>Does Not Count (Stay Silent)</h3>
+                    <ul>
+                        <li><strong>Social media breadcrumbing:</strong> Liking your Instagram story, viewing your profile, or sending a random reel/TikTok with no actual message.</li>
+                        <li><strong>Low-effort one-word texts:</strong> Late-night "wyd", "hey", "wya", or single-emoji replies that force you to carry the chat.</li>
+                        <li><strong>Indirect or lazy contact:</strong> Messaging in a shared group chat, sending a generic streak snap, or waiting for you to swipe up on his story first.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <h2>The Core Rules</h2>
+        <ul>
+            <li><strong>If you have to do mental gymnastics to figure out <em>why</em> he reached out, it does not count.</strong></li>
+            <li><strong>If he <em>does</em> reach out properly:</strong> Keep your reply normal, warm, and matched to his energy—let him lead the conversation or lock in Friday's plans without over-explaining why you didn't text first.</li>
+        </ul>
+    </footer>
 </body>
 </html>

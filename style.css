@@ -1,0 +1,403 @@
+/*Part 1: CSS Variables (:root), Reset, and Page Container*/
+
+:root {
+  --bg-page: #f4f9fd;
+  --bg-card: #ffffff;
+  --baby-blue: #89cff0;
+  --baby-blue-dark: #5ab2de;
+  --baby-blue-soft: #e3f3fc;
+  --border-color: #d4e8f7;
+  --text-main: #1e293b;
+  --text-muted: #52667a;
+  --green-bg: #dcfce7;
+  --green-text: #166534;
+  --red-bg: #fee2e2;
+  --red-text: #991b1b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+  padding: 1.25rem 1rem 3rem;
+}
+
+header,
+main,
+footer {
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+main {
+  display: grid;
+  gap: 1.25rem;
+  margin-block: 1.5rem;
+}
+
+/* Part 2: Header, Music Button & Countdown Grid */
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem 1.25rem;
+}
+
+#music-btn {
+  background-color: var(--baby-blue-soft);
+  color: var(--text-main);
+  border: 1px solid var(--baby-blue);
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#music-btn:hover {
+  background-color: var(--baby-blue);
+}
+
+header h1 {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  max-width: 44ch;
+}
+
+[role="timer"] {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+[role="timer"] div {
+  background-color: var(--baby-blue-soft);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.75rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+[role="timer"] time {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+[role="timer"] span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Part 3: Emergency Pause, Modal & Check-In Tracker */
+section,
+footer {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 1.35rem 1.25rem;
+}
+
+section h2,
+footer h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.85rem;
+}
+
+#emergency-pause {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+#urge-btn {
+  width: 100%;
+  background-color: var(--baby-blue);
+  color: var(--text-main);
+  border: none;
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#urge-btn:hover {
+  background-color: var(--baby-blue-dark);
+}
+
+dialog {
+  margin: auto;
+  max-width: 420px;
+  width: calc(100% - 2rem);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 2px solid var(--baby-blue);
+  border-radius: 24px;
+  padding: 1.75rem 1.5rem;
+}
+
+dialog::backdrop {
+  background-color: rgba(30, 41, 59, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+dialog h2 {
+  margin-bottom: 0.75rem;
+}
+
+dialog p {
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+#close-modal-btn {
+  width: 100%;
+  background-color: var(--baby-blue);
+  color: var(--text-main);
+  border: none;
+  border-radius: 12px;
+  padding: 0.85rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+fieldset {
+  border: none;
+  display: grid;
+  gap: 0.65rem;
+}
+
+legend {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.85rem;
+}
+
+.checkin-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+}
+
+.checkin-row input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--baby-blue-dark);
+  cursor: pointer;
+}
+
+.checkin-row label {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.checkin-row small {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Part 4: Accordions, Rulebook Grid, Footer & Hover Lift Polish */
+details {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+details:last-of-type {
+  margin-bottom: 0;
+}
+
+summary {
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  color: var(--baby-blue-dark);
+}
+
+details[open] summary::after {
+  content: "−";
+}
+
+details ul,
+article ul,
+footer ul {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+details strong,
+article strong,
+footer strong {
+  color: var(--text-main);
+}
+
+/* Responsive Rulebook Grid */
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.85rem;
+}
+
+#the-initiation-rulebook article {
+  border-radius: 16px;
+  padding: 1.1rem;
+}
+
+#the-initiation-rulebook article:first-of-type {
+  background-color: var(--green-bg);
+  color: var(--green-text);
+}
+
+#the-initiation-rulebook article:first-of-type ul,
+#the-initiation-rulebook article:first-of-type strong {
+  color: var(--green-text);
+}
+
+#the-initiation-rulebook article:last-of-type {
+  background-color: var(--red-bg);
+  color: var(--red-text);
+}
+
+#the-initiation-rulebook article:last-of-type ul,
+#the-initiation-rulebook article:last-of-type strong {
+  color: var(--red-text);
+}
+
+#the-initiation-rulebook h3 {
+  font-size: 1.05rem;
+}
+
+/* Warm Card Lift & Soft Baby-Blue Glow on Hover */
+header,
+section:not(#emergency-pause),
+footer,
+details,
+.checkin-row,
+#the-initiation-rulebook article {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+header:hover,
+section:not(#emergency-pause):hover,
+footer:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(137, 207, 240, 0.22);
+}
+
+details:hover,
+.checkin-row:hover,
+#the-initiation-rulebook article:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(137, 207, 240, 0.2);
+}
+
+#urge-btn:hover,
+#music-btn:hover,
+#close-modal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(90, 178, 222, 0.35);
+}
+
+/* Part 5: Falling "DON'T" Animation, Locked Check-Ins & Laptop Cursor Glow */
+.dont-drop {
+  position: fixed;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3.25rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--red-text);
+  background-color: var(--red-bg);
+  border: 2px solid var(--red-text);
+  border-radius: 16px;
+  padding: 0.35rem 1.25rem;
+  z-index: 9999;
+  pointer-events: none;
+  animation: dropAndFade 1.5s ease-out forwards;
+}
+
+@keyframes dropAndFade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -40px) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 140px) scale(0.95);
+  }
+}
+
+.checkin-row:has(input:disabled) {
+  opacity: 0.72;
+}
+
+.cursor-glow {
+  position: fixed;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(137, 207, 240, 0.25) 0%, rgba(137, 207, 240, 0) 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
