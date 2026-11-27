@@ -46,6 +46,19 @@ main {
 }
 
 /* Part 2: Header, Music Button & Countdown Grid */
+.welcome-banner {
+  width: calc(100% + 2rem);
+  margin: -1.25rem -1rem 1.25rem;
+  background: linear-gradient(135deg, var(--baby-blue-dark), var(--baby-blue));
+  color: #ffffff;
+  text-align: center;
+  padding: 0.75rem 1rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 12px rgba(90, 178, 222, 0.25);
+}
+
 header {
   display: flex;
   flex-direction: column;
@@ -159,6 +172,15 @@ dialog {
   margin: auto;
   max-width: 420px;
   width: calc(100% - 2rem);
+  background: transparent;
+  border: none;
+  padding: 0;
+  overflow: visible;
+}
+
+.modal-card {
+  position: relative;
+  z-index: 2;
   background-color: var(--bg-card);
   color: var(--text-main);
   border: 2px solid var(--baby-blue);
@@ -355,34 +377,48 @@ details:hover,
 /* Part 5: Falling "DON'T" Animation, Locked Check-Ins & Laptop Cursor Glow */
 .dont-drop {
   position: fixed;
-  top: 12%;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 3.25rem;
+  top: -80px;
+  font-size: clamp(2rem, 6vw, 3.5rem);
   font-weight: 900;
   letter-spacing: 0.08em;
   color: var(--red-text);
   background-color: var(--red-bg);
   border: 2px solid var(--red-text);
   border-radius: 16px;
-  padding: 0.35rem 1.25rem;
-  z-index: 9999;
+  padding: 0.4rem 1.1rem;
+  z-index: 1;
   pointer-events: none;
-  animation: dropAndFade 1.5s ease-out forwards;
+  opacity: 0;
+  animation: dropAndFade 3.5s ease-in forwards;
+}
+
+.dont-left {
+  left: 4%;
+}
+
+.dont-center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.dont-right {
+  right: 4%;
 }
 
 @keyframes dropAndFade {
   0% {
     opacity: 0;
-    transform: translate(-50%, -40px) scale(0.85);
+    top: -80px;
   }
-  20% {
-    opacity: 1;
-    transform: translate(-50%, 0) scale(1.05);
+  12% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.85;
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, 140px) scale(0.95);
+    top: 105vh;
   }
 }
 
@@ -390,14 +426,39 @@ details:hover,
   opacity: 0.72;
 }
 
-.cursor-glow {
-  position: fixed;
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(137, 207, 240, 0.25) 0%, rgba(137, 207, 240, 0) 70%);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: 0;
+/* Custom Baby-Blue Laptop Cursor */
+body.custom-cursor-active,
+body.custom-cursor-active * {
+  cursor: none !important;
 }
 
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 99999;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--baby-blue-dark);
+}
+
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--baby-blue);
+  background-color: rgba(137, 207, 240, 0.14);
+  transition: width 0.15s ease, height 0.15s ease, background-color 0.15s ease;
+}
+
+body.custom-cursor-active:has(button:hover, summary:hover, label:hover, input:hover) .cursor-ring {
+  width: 46px;
+  height: 46px;
+  background-color: rgba(137, 207, 240, 0.28);
+}

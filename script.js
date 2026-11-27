@@ -49,14 +49,19 @@ const urgeModal = document.getElementById("urge-modal");
 const closeModalBtn = document.getElementById("close-modal-btn");
 
 function triggerDontDrop() {
-  const drop = document.createElement("div");
-  drop.className = "dont-drop";
-  drop.textContent = "DON'T";
-  document.body.appendChild(drop);
+  const positions = ["dont-left", "dont-center", "dont-right"];
 
-  setTimeout(() => {
-    drop.remove();
-  }, 1500);
+  positions.forEach((posClass, index) => {
+    const drop = document.createElement("div");
+    drop.className = `dont-drop ${posClass}`;
+    drop.textContent = "DON'T";
+    drop.style.animationDelay = `${index * 0.15}s`;
+    urgeModal.appendChild(drop);
+
+    setTimeout(() => {
+      drop.remove();
+    }, 3800);
+  });
 }
 
 urgeBtn.addEventListener("click", () => {
@@ -115,14 +120,22 @@ checkboxes.forEach((box) => {
   });
 });
 
-// 5. Subtle Baby-Blue Cursor Glow (Laptop / Mouse Devices Only)
+// 5. Custom Baby-Blue Cursor Dot & Glow (Laptop / Mouse Devices Only)
 if (window.matchMedia("(pointer: fine)").matches) {
-  const glow = document.createElement("div");
-  glow.className = "cursor-glow";
-  document.body.appendChild(glow);
+  document.body.classList.add("custom-cursor-active");
+
+  const dot = document.createElement("div");
+  dot.className = "cursor-dot";
+
+  const ring = document.createElement("div");
+  ring.className = "cursor-ring";
+
+  document.body.append(dot, ring);
 
   document.addEventListener("mousemove", (e) => {
-    glow.style.left = `${e.clientX}px`;
-    glow.style.top = `${e.clientY}px`;
+    dot.style.left = `${e.clientX}px`;
+    dot.style.top = `${e.clientY}px`;
+    ring.style.left = `${e.clientX}px`;
+    ring.style.top = `${e.clientY}px`;
   });
 }

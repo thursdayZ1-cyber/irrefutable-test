@@ -8,6 +8,8 @@
     <script src="script.js" defer></script>
 </head>
 <body>
+    <div class="welcome-banner">Welcome, Elizabeth</div>
+    
     <header>
         <button type="button" id="music-btn" aria-pressed="false">Play Calm Music</button>
         <audio id="bg-music" src="calm-music.mp3" loop></audio>
@@ -27,9 +29,11 @@
             <button type="button" id="urge-btn">Thinking about texting him?</button>
 
             <dialog id="urge-modal">
-                <h2>Pause Before You Text</h2>
-                <p>You already reached out several times: planning hangouts, discussing locations, and sending follow-up texts. He has too much information to be scared to reach out. Texting first right now only lowers your standards.</p>
-                <button type="button" id="close-modal-btn">I'll Hold the Line</button>
+                <div class="modal-card">
+                    <h2>Pause Before You Text</h2>
+                    <p>You already reached out several times: planning hangouts, discussing locations, and sending follow-up texts. He has too much information to be scared to reach out. Texting first right now only lowers your standards.</p>
+                    <button type="button" id="close-modal-btn">I'll Hold the Line</button>
+                </div>
             </dialog>
         </section>
 
