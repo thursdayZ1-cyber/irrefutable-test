@@ -912,3 +912,276 @@ header p {
   }
 }
 
+.pill-subtext {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-top: 0.1rem;
+  opacity: 0.9;
+}
+
+/* Part 13: Modal 90s Urge Cool-Down Timer */
+.urge-timer-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background-color: var(--baby-blue-soft);
+  border: 1.5px solid var(--baby-blue);
+  border-radius: 14px;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 0.95rem;
+}
+
+#urge-countdown {
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+}
+
+#start-urge-timer-btn {
+  background-color: #ffffff;
+  color: var(--text-main);
+  border: 1.5px solid var(--baby-blue-dark);
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#start-urge-timer-btn:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+/* Part 14: Modal "Text Me Instead" Action Button */
+.modal-actions {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.text-friend-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  background-color: #f3e8ff;
+  color: #4c1d95;
+  border: 1.5px solid #c084fc;
+  border-radius: 12px;
+  padding: 0.8rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.text-friend-btn:hover {
+  background-color: #e9d5ff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(192, 132, 252, 0.28);
+}
+
+/* Part 15: Private Saved Notes, Doodle Canvas & Collapsible Drawers */
+#private-outlet {
+  border: 2px solid var(--baby-blue);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.outlet-block {
+  display: grid;
+  gap: 0.6rem;
+  background-color: var(--bg-page);
+  border: 1.5px solid var(--border-color);
+  border-radius: 18px;
+  padding: 1rem;
+}
+
+.title-input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.55rem;
+}
+
+.title-input-row > div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.title-input-row input,
+.inline-edit-box input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  background-color: #ffffff;
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.55rem 0.8rem;
+}
+
+.outlet-block label,
+.canvas-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+#vent-notes,
+.inline-edit-box textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background-color: #ffffff;
+  border: 1.5px solid var(--border-color);
+  border-radius: 14px;
+  padding: 0.75rem 0.9rem;
+  resize: vertical;
+}
+
+#vent-notes:focus,
+.title-input-row input:focus {
+  outline: none;
+  border-color: var(--baby-blue-dark);
+}
+
+.color-swatches {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.15rem;
+}
+
+.swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1.5px var(--border-color);
+  cursor: pointer;
+}
+
+.swatch.active {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2.5px var(--baby-blue-dark);
+}
+
+#doodle-canvas {
+  width: 100%;
+  height: 200px;
+  background-color: #ffffff;
+  border: 1.5px dashed var(--baby-blue-dark);
+  border-radius: 16px;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.outlet-actions,
+.saved-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.outlet-primary-btn {
+  background-color: var(--baby-blue);
+  color: var(--text-main);
+  border: none;
+  border-radius: 999px;
+  padding: 0.5rem 1.05rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.outlet-secondary-btn {
+  background-color: #ffffff;
+  color: var(--text-main);
+  border: 1.5px solid var(--baby-blue-dark);
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.outlet-danger-btn {
+  background-color: var(--red-bg);
+  color: var(--red-text);
+  border: 1px solid var(--red-text);
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.outlet-status {
+  color: var(--green-text);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.saved-items-drawer {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.saved-items-drawer[hidden] {
+  display: none !important;
+}
+
+.empty-drawer-msg {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.saved-item-card {
+  background-color: #ffffff;
+  border: 1.5px solid var(--baby-blue);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.saved-item-card h4 {
+  font-size: 0.98rem;
+  color: var(--text-main);
+}
+
+.saved-item-meta {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.saved-note-text {
+  font-size: 0.92rem;
+  color: var(--text-main);
+  white-space: pre-wrap;
+}
+
+.saved-doodle-preview {
+  width: 100%;
+  max-height: 160px;
+  object-fit: contain;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.inline-edit-box {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-color);
+}

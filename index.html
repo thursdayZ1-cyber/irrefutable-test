@@ -47,9 +47,19 @@
                 <div class="modal-card">
                     <h2>Pause Before You Text</h2>
                     <p>You already reached out several times: planning hangouts, discussing locations, and sending follow-up texts. He has too much information to be scared to reach out. Texting first right now only lowers your standards.</p>
-                    <button type="button" id="close-modal-btn">I'll Hold the Line</button>
+
+                    <div class="urge-timer-box">
+                        <span id="urge-countdown">01:30</span>
+                        <button type="button" id="start-urge-timer-btn">Start 90s Cool-Down</button>
+                    </div>
+
+                    <div class="modal-actions">
+                        <a href="sms:?&body=I%20almost%20texted%20him%20rn%20help" class="text-friend-btn">Text Me Instead</a>
+                        <button type="button" id="close-modal-btn">I'll Hold the Line</button>
+                    </div>
                 </div>
             </dialog>
+
         </section>
 
         <section id="nightly-check-in-tracker">
@@ -112,7 +122,10 @@
         </section>
 
         <section id="the-core-reasons">
-            <h2>Reasons to Not Break the Irrefutable Test</h2>
+            <h2>
+                Reasons to Not Break the
+                <span class="line-break">Irrefutable Test</span>
+            </h2>
 
             <details open>
                 <summary>1. Maintaining Self-Respect for Yourself</summary>
@@ -153,7 +166,10 @@
 
             <div class="rules-grid">
                 <article>
-                    <h3>Counts as Initiation (Green Light)</h3>
+                    <h3>
+                        Counts as Initiation
+                        <span class="pill-subtext">(Green Light)</span>
+                    </h3>
                     <ul>
                         <li><strong>Making concrete plans:</strong> Asking when you are free, suggesting a day or time, or following up on the proposed Friday hangout.</li>
                         <li><strong>Starting an actual conversation:</strong> Asking a real question about your day, classes, or life and actually keeping the conversation going.</li>
@@ -162,13 +178,77 @@
                 </article>
 
                 <article>
-                    <h3>Does Not Count (Stay Silent)</h3>
+                    <h3>
+                        Does Not Count
+                        <span class="pill-subtext">(Stay Silent)</span>
+                    </h3>
                     <ul>
                         <li><strong>Social media breadcrumbing:</strong> Liking your Instagram story or sending a random IG reel with no actual message.</li>
                         <li><strong>Low-effort one-word texts:</strong> Late-night "wyd", "hey", "wya", or single-emoji replies that force you to carry the chat.</li>
                         <li><strong>Indirect or lazy contact:</strong> Messaging in a shared group chat, sending generic chats, or waiting for you to respond to his social media activity.</li>
                     </ul>
                 </article>
+            </div>
+        </section>
+        <section id="private-outlet">
+            <h2>
+                Private Brain Dump & Doodle Pad
+                <span class="heading-sub">(Saved privately on your device only)</span>
+            </h2>
+
+            <div class="outlet-block">
+                <div class="title-input-row">
+                    <div>
+                        <label for="note-title">Note Title (optional)</label>
+                        <input type="text" id="note-title" maxlength="80" placeholder="Add a title (or leave blank for Note 1, Note 2...)">
+                    </div>
+                    <button type="button" id="auto-note-title-btn" class="outlet-secondary-btn">Auto-Name</button>
+                </div>
+
+                <label for="vent-notes">Type what you're tempted to text him (get it out of your system):</label>
+                <textarea id="vent-notes" rows="4" placeholder="Write it all here instead of hitting send on him..."></textarea>
+
+                <div class="outlet-actions">
+                    <button type="button" id="save-note-btn" class="outlet-primary-btn">Save Note</button>
+                    <button type="button" id="view-notes-btn" class="outlet-secondary-btn" aria-expanded="false">View Saved Notes (0)</button>
+                </div>
+                <small id="notes-status" class="outlet-status"></small>
+                <div id="saved-notes-drawer" class="saved-items-drawer" hidden></div>
+            </div>
+
+            <div class="outlet-block">
+                <div class="title-input-row">
+                    <div>
+                        <label for="doodle-title">Drawing Title (optional)</label>
+                        <input type="text" id="doodle-title" maxlength="80" placeholder="Add a title (or leave blank for Doodle 1, Doodle 2...)">
+                    </div>
+                    <button type="button" id="auto-doodle-title-btn" class="outlet-secondary-btn">Auto-Name</button>
+                </div>
+
+                <span class="canvas-label">Or doodle / scribble until the urge passes:</span>
+                <div class="color-swatches" role="group" aria-label="Brush colors">
+                    <button type="button" class="swatch active" data-color="#1e293b" style="background-color: #1e293b;" aria-label="Navy"></button>
+                    <button type="button" class="swatch" data-color="#64748b" style="background-color: #64748b;" aria-label="Slate Gray"></button>
+                    <button type="button" class="swatch" data-color="#2563eb" style="background-color: #2563eb;" aria-label="Royal Blue"></button>
+                    <button type="button" class="swatch" data-color="#5ab2de" style="background-color: #5ab2de;" aria-label="Baby Blue"></button>
+                    <button type="button" class="swatch" data-color="#14b8a6" style="background-color: #14b8a6;" aria-label="Teal"></button>
+                    <button type="button" class="swatch" data-color="#16a34a" style="background-color: #16a34a;" aria-label="Green"></button>
+                    <button type="button" class="swatch" data-color="#eab308" style="background-color: #eab308;" aria-label="Gold"></button>
+                    <button type="button" class="swatch" data-color="#f97316" style="background-color: #f97316;" aria-label="Orange"></button>
+                    <button type="button" class="swatch" data-color="#e11d48" style="background-color: #e11d48;" aria-label="Rose Red"></button>
+                    <button type="button" class="swatch" data-color="#ec4899" style="background-color: #ec4899;" aria-label="Hot Pink"></button>
+                    <button type="button" class="swatch" data-color="#9333ea" style="background-color: #9333ea;" aria-label="Purple"></button>
+                </div>
+
+                <canvas id="doodle-canvas" width="560" height="240"></canvas>
+
+                <div class="outlet-actions">
+                    <button type="button" id="save-doodle-btn" class="outlet-primary-btn">Save Drawing</button>
+                    <button type="button" id="view-doodles-btn" class="outlet-secondary-btn" aria-expanded="false">View Saved Drawings (0)</button>
+                    <button type="button" id="clear-canvas-btn" class="outlet-danger-btn">Clear Pad</button>
+                </div>
+                <small id="doodles-status" class="outlet-status"></small>
+                <div id="saved-doodles-drawer" class="saved-items-drawer" hidden></div>
             </div>
         </section>
     </main>

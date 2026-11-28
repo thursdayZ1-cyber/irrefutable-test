@@ -64,20 +64,117 @@ function triggerDontDrop() {
   });
 }
 
+const pauseMessages = [
+  {
+    body: "You already reached out several times: planning hangouts, discussing locations, and sending follow-up texts. He has too much information to be scared to reach out. Texting first right now only lowers your standards.",
+    btn: "I'll Hold the Line"
+  },
+  {
+    body: "If he wanted to talk to you or lock in Friday's plans, he already has your number and plenty to go off of. Protect your peace and let his actions speak.",
+    btn: "Standards Stay High"
+  },
+  {
+    body: "You are busy, driven, and building real things with your life. Do not pause your momentum to chase someone who hasn't matched your effort once.",
+    btn: "Not Folding Today"
+  },
+  {
+    body: "Silence is already giving you an answer. Double texting won't make someone care. It only hands over energy they haven't earned.",
+    btn: "Silence Is My Answer"
+  },
+  {
+    body: "Remember: you put in the travel effort last time and kept the conversation alive. If he can't send one real text on his own, he isn't ready for you.",
+    btn: "I Deserve Real Effort"
+  },
+  {
+    body: "Put the phone down, hit Play Calm Music, and go enjoy your evening. Future you on Friday, December 4th will be so proud you didn't break.",
+    btn: "Keeping My Streak"
+  },
+  {
+    body: "No mental gymnastics, no 'just checking in' texts, and no excuses for him. If he's interested, he will step up properly.",
+    btn: "Standing on Business"
+  },
+  {
+    body: "You are the catch. Never forget that. Keep your crown straight and let him come to you with real intention or not at all.",
+    btn: "Keep thy Crown High"
+  },
+  {
+    body: "Do not let low-effort silence pull you off course. Protect your peace and choose to live in paradise instead of chasing someone who isn't trying.",
+    btn: "Live in Paradise"
+  },
+  {
+    body: "You already know how this goes when you lower your standards for zero effort. Put the phone down and say no to this.",
+    btn: "Say No to This"
+  },
+    {
+    body: "If he wanted to see you on Friday, he would be planning it right now instead of leaving you guessing.",
+    btn: "Wait For It"
+  },
+  {
+    body: "Sending a 'hey' right now only resets the clock and lowers the bar. Keep your streak alive and leave the ball in his court.",
+    btn: "Leave It in His Court"
+  },
+  {
+    body: "Put your phone in another room for 10 minutes and let the urge pass. You already know you'll be glad you waited.",
+    btn: "Putting the Phone Down"
+  },
+  {
+    body: "You already showed up, traveled, and kept things moving. Now it's his turn to prove he actually wants to be here.",
+    btn: "His Turn Now"
+  },
+  {
+    body: "You're just bored or overthinking right now. Don't mistake a random urge to text for him actually earning your time.",
+    btn: "Not Texting First"
+  }
+];
+
+const modalText = urgeModal.querySelector("p");
+
+const urgeCountdownEl = document.getElementById("urge-countdown");
+const startUrgeTimerBtn = document.getElementById("start-urge-timer-btn");
+let urgeTimerInterval = null;
+
+function resetUrgeTimer() {
+  clearInterval(urgeTimerInterval);
+  urgeTimerInterval = null;
+  urgeCountdownEl.textContent = "01:30";
+  startUrgeTimerBtn.disabled = false;
+  startUrgeTimerBtn.textContent = "Start 90s Cool-Down";
+}
+
+startUrgeTimerBtn.addEventListener("click", () => {
+  if (urgeTimerInterval) return;
+  let secondsLeft = 90;
+  startUrgeTimerBtn.disabled = true;
+  startUrgeTimerBtn.textContent = "Stay here & breathe...";
+
+  urgeTimerInterval = setInterval(() => {
+    secondsLeft--;
+    const mins = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+    const secs = String(secondsLeft % 60).padStart(2, "0");
+    urgeCountdownEl.textContent = `${mins}:${secs}`;
+
+    if (secondsLeft <= 0) {
+      clearInterval(urgeTimerInterval);
+      urgeTimerInterval = null;
+      urgeCountdownEl.textContent = "00:00";
+      startUrgeTimerBtn.textContent = "Urge Survived!";
+    }
+  }, 1000);
+});
+
 urgeBtn.addEventListener("click", () => {
+  const randomPick = pauseMessages[Math.floor(Math.random() * pauseMessages.length)];
+  modalText.textContent = randomPick.body;
+  closeModalBtn.textContent = randomPick.btn;
+  resetUrgeTimer();
+
   urgeModal.showModal();
   triggerDontDrop();
 });
 
 closeModalBtn.addEventListener("click", () => {
+  resetUrgeTimer();
   urgeModal.close();
-});
-
-// Close modal if she taps outside the card backdrop
-urgeModal.addEventListener("click", (event) => {
-  if (event.target === urgeModal) {
-    urgeModal.close();
-  }
 });
 
 // 4. Date-Locked, Permanent Timestamped Check-In Tracker + Full-Screen Takeover
@@ -271,5 +368,344 @@ if (window.matchMedia("(pointer: fine)").matches) {
     dot.style.top = `${e.clientY}px`;
     ring.style.left = `${e.clientX}px`;
     ring.style.top = `${e.clientY}px`;
+  });
+}
+
+// 6. Private Saved Notes & Saved Drawings (Hidden Drawers + Edit/Delete)
+const NOTES_STORAGE_KEY = "irrefutableSavedNotes";
+const DOODLES_STORAGE_KEY = "irrefutableSavedDoodles";
+
+let savedNotes = JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY)) || [];
+let savedDoodles = JSON.parse(localStorage.getItem(DOODLES_STORAGE_KEY)) || [];
+let editingNoteId = null;
+let editingDoodleId = null;
+
+// --- NOTES LOGIC ---
+const noteTitleInput = document.getElementById("note-title");
+const autoNoteTitleBtn = document.getElementById("auto-note-title-btn");
+const ventNotes = document.getElementById("vent-notes");
+const saveNoteBtn = document.getElementById("save-note-btn");
+const viewNotesBtn = document.getElementById("view-notes-btn");
+const notesStatus = document.getElementById("notes-status");
+const savedNotesDrawer = document.getElementById("saved-notes-drawer");
+
+function nextTitle(items, prefix) {
+  const maxNum = items.reduce((max, item) => {
+    const match = new RegExp(`^${prefix} (\\d+)$`, "i").exec(item.title);
+    return match ? Math.max(max, Number(match[1])) : max;
+  }, 0);
+  return `${prefix} ${maxNum + 1}`;
+}
+
+function renderSavedNotes() {
+  viewNotesBtn.textContent = `View Saved Notes (${savedNotes.length})`;
+  viewNotesBtn.setAttribute("aria-expanded", String(!savedNotesDrawer.hidden));
+
+  if (!savedNotes.length) {
+    savedNotesDrawer.innerHTML = `<p class="empty-drawer-msg">No saved notes yet.</p>`;
+    return;
+  }
+
+  savedNotesDrawer.replaceChildren(...savedNotes.map((note) => {
+    const card = document.createElement("article");
+    card.className = "saved-item-card";
+
+    const title = document.createElement("h4");
+    title.textContent = note.title;
+
+    const meta = document.createElement("small");
+    meta.className = "saved-item-meta";
+    meta.textContent = note.editedAt ? `Saved: ${note.timestamp} • Edited: ${note.editedAt}` : `Saved: ${note.timestamp}`;
+
+    const body = document.createElement("p");
+    body.className = "saved-note-text";
+    body.textContent = note.body;
+
+    const actions = document.createElement("div");
+    actions.className = "saved-item-actions";
+
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "outlet-secondary-btn";
+    editBtn.textContent = "Edit";
+    editBtn.addEventListener("click", () => {
+      editingNoteId = editingNoteId === note.id ? null : note.id;
+      renderSavedNotes();
+    });
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "outlet-danger-btn";
+    delBtn.textContent = "Delete";
+    delBtn.addEventListener("click", () => {
+      savedNotes = savedNotes.filter((n) => n.id !== note.id);
+      localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(savedNotes));
+      if (editingNoteId === note.id) editingNoteId = null;
+      renderSavedNotes();
+    });
+
+    actions.append(editBtn, delBtn);
+    card.append(title, meta, body, actions);
+
+    if (editingNoteId === note.id) {
+      const editor = document.createElement("div");
+      editor.className = "inline-edit-box";
+
+      const editTitle = document.createElement("input");
+      editTitle.type = "text";
+      editTitle.value = note.title;
+
+      const editBody = document.createElement("textarea");
+      editBody.rows = 3;
+      editBody.value = note.body;
+
+      const editRow = document.createElement("div");
+      editRow.className = "saved-item-actions";
+
+      const updateBtn = document.createElement("button");
+      updateBtn.type = "button";
+      updateBtn.className = "outlet-primary-btn";
+      updateBtn.textContent = "Save Changes";
+      updateBtn.addEventListener("click", () => {
+        note.title = editTitle.value.trim() || note.title;
+        note.body = editBody.value;
+        note.editedAt = new Date().toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+        localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(savedNotes));
+        editingNoteId = null;
+        renderSavedNotes();
+      });
+
+      const cancelBtn = document.createElement("button");
+      cancelBtn.type = "button";
+      cancelBtn.className = "outlet-secondary-btn";
+      cancelBtn.textContent = "Cancel";
+      cancelBtn.addEventListener("click", () => {
+        editingNoteId = null;
+        renderSavedNotes();
+      });
+
+      editRow.append(updateBtn, cancelBtn);
+      editor.append(editTitle, editBody, editRow);
+      card.append(editor);
+    }
+
+    return card;
+  }));
+}
+
+if (ventNotes) {
+  renderSavedNotes();
+
+  autoNoteTitleBtn.addEventListener("click", () => {
+    noteTitleInput.value = nextTitle(savedNotes, "Note");
+  });
+
+  saveNoteBtn.addEventListener("click", () => {
+    if (!ventNotes.value.trim()) {
+      notesStatus.textContent = "Type something first before saving.";
+      ventNotes.focus();
+      return;
+    }
+
+    const entry = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      title: noteTitleInput.value.trim() || nextTitle(savedNotes, "Note"),
+      body: ventNotes.value.trim(),
+      timestamp: new Date().toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
+    };
+
+    savedNotes.unshift(entry);
+    localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(savedNotes));
+    noteTitleInput.value = "";
+    ventNotes.value = "";
+    notesStatus.textContent = "Note saved privately in your browser.";
+    renderSavedNotes();
+  });
+
+  viewNotesBtn.addEventListener("click", () => {
+    savedNotesDrawer.hidden = !savedNotesDrawer.hidden;
+    viewNotesBtn.setAttribute("aria-expanded", String(!savedNotesDrawer.hidden));
+  });
+}
+
+// --- DOODLE CANVAS LOGIC ---
+const doodleTitleInput = document.getElementById("doodle-title");
+const autoDoodleTitleBtn = document.getElementById("auto-doodle-title-btn");
+const canvas = document.getElementById("doodle-canvas");
+const saveDoodleBtn = document.getElementById("save-doodle-btn");
+const viewDoodlesBtn = document.getElementById("view-doodles-btn");
+const clearCanvasBtn = document.getElementById("clear-canvas-btn");
+const doodlesStatus = document.getElementById("doodles-status");
+const savedDoodlesDrawer = document.getElementById("saved-doodles-drawer");
+const swatches = document.querySelectorAll(".swatch");
+
+if (canvas) {
+  const ctx = canvas.getContext("2d");
+  let isDrawing = false;
+  let brushColor = "#1e293b";
+
+  ctx.lineWidth = 4;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  swatches.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      swatches.forEach((s) => s.classList.remove("active"));
+      btn.classList.add("active");
+      brushColor = btn.dataset.color;
+    });
+  });
+
+  function getCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: (clientX - rect.left) * scaleX,
+      y: (clientY - rect.top) * scaleY
+    };
+  }
+
+  function startDraw(e) {
+    isDrawing = true;
+    const { x, y } = getCoords(e);
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+  }
+
+  function draw(e) {
+    if (!isDrawing) return;
+    if (e.cancelable) e.preventDefault();
+    const { x, y } = getCoords(e);
+    ctx.strokeStyle = brushColor;
+    ctx.lineTo(x, y);
+    ctx.stroke();
+  }
+
+  function stopDraw() {
+    isDrawing = false;
+  }
+
+  canvas.addEventListener("mousedown", startDraw);
+  canvas.addEventListener("mousemove", draw);
+  canvas.addEventListener("mouseup", stopDraw);
+  canvas.addEventListener("mouseleave", stopDraw);
+
+  canvas.addEventListener("touchstart", startDraw, { passive: false });
+  canvas.addEventListener("touchmove", draw, { passive: false });
+  canvas.addEventListener("touchend", stopDraw);
+
+  function renderSavedDoodles() {
+    viewDoodlesBtn.textContent = `View Saved Drawings (${savedDoodles.length})`;
+    viewDoodlesBtn.setAttribute("aria-expanded", String(!savedDoodlesDrawer.hidden));
+
+    if (!savedDoodles.length) {
+      savedDoodlesDrawer.innerHTML = `<p class="empty-drawer-msg">No saved drawings yet.</p>`;
+      return;
+    }
+
+    savedDoodlesDrawer.replaceChildren(...savedDoodles.map((item) => {
+      const card = document.createElement("article");
+      card.className = "saved-item-card";
+
+      const title = document.createElement("h4");
+      title.textContent = item.title;
+
+      const meta = document.createElement("small");
+      meta.className = "saved-item-meta";
+      meta.textContent = item.editedAt ? `Saved: ${item.timestamp} • Edited: ${item.editedAt}` : `Saved: ${item.timestamp}`;
+
+      const preview = document.createElement("img");
+      preview.src = item.dataUrl;
+      preview.alt = item.title;
+      preview.className = "saved-doodle-preview";
+
+      const actions = document.createElement("div");
+      actions.className = "saved-item-actions";
+
+      const loadEditBtn = document.createElement("button");
+      loadEditBtn.type = "button";
+      loadEditBtn.className = "outlet-secondary-btn";
+      loadEditBtn.textContent = "Edit on Pad";
+      loadEditBtn.addEventListener("click", () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0);
+        img.src = item.dataUrl;
+
+        doodleTitleInput.value = item.title;
+        editingDoodleId = item.id;
+        saveDoodleBtn.textContent = "Update Drawing";
+        doodlesStatus.textContent = `Editing "${item.title}" on pad above.`;
+        canvas.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "outlet-danger-btn";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", () => {
+            savedDoodles = savedDoodles.filter((d) => d.id !== item.id);
+            localStorage.setItem(DOODLES_STORAGE_KEY, JSON.stringify(savedDoodles));
+            if (editingDoodleId === item.id) {
+                editingDoodleId = null;
+                saveDoodleBtn.textContent = "Save Drawing";
+            }
+            renderSavedDoodles();
+        });
+        actions.append(loadEditBtn, delBtn);
+        card.append(title, meta, preview, actions);
+        return card;
+    }));
+}
+
+  renderSavedDoodles();
+
+  autoDoodleTitleBtn.addEventListener("click", () => {
+    doodleTitleInput.value = nextTitle(savedDoodles, "Doodle");
+  });
+
+  saveDoodleBtn.addEventListener("click", () => {
+    const dataUrl = canvas.toDataURL();
+    const nowFormatted = new Date().toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+
+    if (editingDoodleId) {
+      const target = savedDoodles.find((d) => d.id === editingDoodleId);
+      if (target) {
+        target.title = doodleTitleInput.value.trim() || target.title;
+        target.dataUrl = dataUrl;
+        target.editedAt = nowFormatted;
+      }
+      editingDoodleId = null;
+      saveDoodleBtn.textContent = "Save Drawing";
+      doodlesStatus.textContent = "Drawing updated.";
+    } else {
+      savedDoodles.unshift({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        title: doodleTitleInput.value.trim() || nextTitle(savedDoodles, "Doodle"),
+        dataUrl,
+        timestamp: nowFormatted
+      });
+      doodlesStatus.textContent = "Drawing saved privately in your browser.";
+    }
+
+    localStorage.setItem(DOODLES_STORAGE_KEY, JSON.stringify(savedDoodles));
+    doodleTitleInput.value = "";
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    renderSavedDoodles();
+  });
+
+  viewDoodlesBtn.addEventListener("click", () => {
+    savedDoodlesDrawer.hidden = !savedDoodlesDrawer.hidden;
+    viewDoodlesBtn.setAttribute("aria-expanded", String(!savedDoodlesDrawer.hidden));
+  });
+
+  clearCanvasBtn.addEventListener("click", () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    editingDoodleId = null;
+    saveDoodleBtn.textContent = "Save Drawing";
+    doodlesStatus.textContent = "Pad cleared.";
   });
 }
