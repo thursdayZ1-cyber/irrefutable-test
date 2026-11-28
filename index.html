@@ -8,14 +8,29 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <div class="welcome-banner">Welcome, Elizabeth</div>
-    
-    <header>
-        <button type="button" id="music-btn" aria-pressed="false">Play Calm Music</button>
-        <audio id="bg-music" src="calm-music.mp3" loop></audio>
+    <div class="welcome-banner">
+        <span class="banner-sparkle">✨</span>
+        <span class="gold-shimmer-text">
+            <span>Welcome, Elizabeth!</span>
+            <span>You've Got This!</span>
+        </span>
+        <span class="banner-sparkle">✨</span>
+    </div>
 
+    <button type="button" id="music-btn" aria-pressed="false">Play Calm Music</button>
+        
+    <!-- Delete this later, just to reset while testing --> 
+    <button type="button" id="reset-test-btn">Reset Check-Ins (Test)</button>
+        
+    <audio id="bg-music" src="calm-music.mp3" loop></audio>
+
+    <header>
         <h1>Irrefutable Test</h1>
-        <p>The deadline for this irrefutable test is Friday, December 4th! Stay strong!</p>
+        <p>
+            The deadline for this irrefutable test is
+            <span class="deadline-highlight">Friday, December 4th!</span>
+            <span class="heading-sub">Stay strong!</span>
+        </p>
         <div role="timer" aria-live="off">
         <div><time id="days">00</time> <span>Days</span></div>
         <div><time id="hours">00</time> <span>Hours</span></div>
@@ -26,7 +41,10 @@
     
     <main>
         <section id="emergency-pause">
-            <button type="button" id="urge-btn">Thinking about texting him?</button>
+            <button type="button" id="urge-btn">
+                Thinking about texting him?
+                <span class="btn-subtext">( ➡️ Click On Me ⬅️ )</span>
+            </button>
 
             <dialog id="urge-modal">
                 <div class="modal-card">
@@ -41,7 +59,16 @@
             <h2>Nightly Screenshot Check-In</h2>
 
             <fieldset>
-                <legend>Check off each night after sending your chat screenshot (locks permanently once checked)</legend>
+                <legend>
+                    Check off each night after sending your chat screenshot
+                    <span class="heading-sub">(locks permanently once checked)</span>
+                </legend>
+                
+                <div class="checkin-row">
+                    <input type="checkbox" id="fri-start" name="days" value="fri-start" data-date="2026-11-27">
+                    <label for="fri-start">Friday, Nov 27</label>
+                    <small id="fri-start-time"></small>
+                </div>
 
                 <div class="checkin-row">
                     <input type="checkbox" id="sat" name="days" value="sat" data-date="2026-11-28">
@@ -122,7 +149,10 @@
         </section>
 
         <section id="the-initiation-rulebook">
-            <h2>What Counts vs. What Doesn't (The Rules)</h2>
+            <h2 class="nowrap-heading">
+                What Counts vs. What Doesn't
+                <span class="heading-sub">(The Rules)</span>
+            </h2>
 
             <div class="rules-grid">
                 <article>
@@ -137,9 +167,9 @@
                 <article>
                     <h3>Does Not Count (Stay Silent)</h3>
                     <ul>
-                        <li><strong>Social media breadcrumbing:</strong> Liking your Instagram story, viewing your profile, or sending a random reel/TikTok with no actual message.</li>
+                        <li><strong>Social media breadcrumbing:</strong> Liking your Instagram story or sending a random IG reel with no actual message.</li>
                         <li><strong>Low-effort one-word texts:</strong> Late-night "wyd", "hey", "wya", or single-emoji replies that force you to carry the chat.</li>
-                        <li><strong>Indirect or lazy contact:</strong> Messaging in a shared group chat, sending a generic streak snap, or waiting for you to swipe up on his story first.</li>
+                        <li><strong>Indirect or lazy contact:</strong> Messaging in a shared group chat, sending generic chats, or waiting for you to respond to his social media activity.</li>
                     </ul>
                 </article>
             </div>
@@ -150,7 +180,7 @@
         <h2>The Core Rules</h2>
         <ul>
             <li><strong>If you have to do mental gymnastics to figure out <em>why</em> he reached out, it does not count.</strong></li>
-            <li><strong>If he <em>does</em> reach out properly:</strong> Keep your reply normal, warm, and matched to his energy—let him lead the conversation or lock in Friday's plans without over-explaining why you didn't text first.</li>
+            <li><strong>If he <em>does</em> reach out properly:</strong> Keep your reply normal, warm, and matched to his energy. Let him lead the conversation or lock in Friday's plans without over-explaining why you didn't text first.</li>
         </ul>
     </footer>
 </body>
