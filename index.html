@@ -34,6 +34,19 @@
         <div><time id="minutes">00</time> <span>Mins</span></div>
         <div><time id="seconds">00</time> <span>Secs</span></div>
         </div>
+
+        <div class="quick-jump-wrapper">
+            <span class="quick-jump-label">Quick Jump To:</span>
+            <nav class="quick-jump-nav" aria-label="Quick section jump links">
+                <a href="#nightly-check-in-tracker" class="jump-pill pill-blue">Check-In</a>
+                <a href="#the-core-reasons" class="jump-pill pill-lavender">Reasons</a>
+                <a href="#the-initiation-rulebook" class="jump-pill pill-mint">Rules</a>
+                <a href="#private-outlet" class="jump-pill pill-pink">Brain Dump</a>
+                <a href="#sudoku-escape" class="jump-pill pill-amber">Sudoku</a>
+                <a href="#reading-escape" class="jump-pill pill-teal">Manga & Shows</a>
+            </nav>
+        </div>
+
     </header>
     
     <main>
@@ -200,7 +213,7 @@
                 <div class="title-input-row">
                     <div>
                         <label for="note-title">Note Title (optional)</label>
-                        <input type="text" id="note-title" maxlength="80" placeholder="Add a title (or leave blank for Note 1, Note 2...)">
+                        <input type="text" id="note-title" maxlength="80" placeholder="Optional title (auto-names if blank)">
                     </div>
                     <button type="button" id="auto-note-title-btn" class="outlet-secondary-btn">Auto-Name</button>
                 </div>
@@ -220,7 +233,7 @@
                 <div class="title-input-row">
                     <div>
                         <label for="doodle-title">Drawing Title (optional)</label>
-                        <input type="text" id="doodle-title" maxlength="80" placeholder="Add a title (or leave blank for Doodle 1, Doodle 2...)">
+                        <input type="text" id="doodle-title" maxlength="80" placeholder="Optional title (auto-names if blank)">
                     </div>
                     <button type="button" id="auto-doodle-title-btn" class="outlet-secondary-btn">Auto-Name</button>
                 </div>
@@ -251,6 +264,77 @@
                 <div id="saved-doodles-drawer" class="saved-items-drawer" hidden></div>
             </div>
         </section>
+
+                <section id="sudoku-escape">
+            <h2>
+                Quick Brain Distraction: Sudoku
+                <span class="heading-sub">(Focus on the numbers instead of your phone)</span>
+            </h2>
+
+            <div class="sudoku-stats-bar">
+                <span>Puzzles Solved: <strong id="sudoku-solved-count">0</strong></span>
+                <span>Time: <strong id="sudoku-timer">00:00</strong></span>
+            </div>
+
+            <div class="sudoku-toolbar">
+                <label for="sudoku-difficulty">Difficulty:</label>
+                <select id="sudoku-difficulty">
+                    <option value="easy" selected>Easy (Chill)</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+                <button type="button" id="new-sudoku-btn" class="outlet-secondary-btn">New Puzzle</button>
+            </div>
+
+            <div id="sudoku-grid" class="sudoku-grid" role="grid" aria-label="9 by 9 Sudoku board"></div>
+
+            <div class="sudoku-numpad" role="group" aria-label="Number pad">
+                <button type="button" class="numpad-btn" data-num="1">1</button>
+                <button type="button" class="numpad-btn" data-num="2">2</button>
+                <button type="button" class="numpad-btn" data-num="3">3</button>
+                <button type="button" class="numpad-btn" data-num="4">4</button>
+                <button type="button" class="numpad-btn" data-num="5">5</button>
+                <button type="button" class="numpad-btn" data-num="6">6</button>
+                <button type="button" class="numpad-btn" data-num="7">7</button>
+                <button type="button" class="numpad-btn" data-num="8">8</button>
+                <button type="button" class="numpad-btn" data-num="9">9</button>
+                <button type="button" class="numpad-btn erase-btn" data-num="0">Erase</button>
+            </div>
+
+            <div class="outlet-actions sudoku-actions">
+                <button type="button" id="check-sudoku-btn" class="outlet-primary-btn">Check Board</button>
+                <button type="button" id="hint-sudoku-btn" class="outlet-secondary-btn">Hint</button>
+                <button type="button" id="reset-sudoku-btn" class="outlet-secondary-btn">Reset Current</button>
+            </div>
+            <small id="sudoku-status" class="outlet-status"></small>
+        </section>
+
+        <section id="reading-escape">
+            <h2>
+                Manga, Manhwa, Light Novels & Shows
+                <span class="heading-sub">(Go read a chapter or watch an episode instead of texting him)</span>
+            </h2>
+
+            <div class="reading-links-grid">
+                <a href="https://comix.to/" target="_blank" rel="noopener noreferrer" class="reading-card">
+                    <strong>Comix</strong>
+                    <span>Read manga, manhwa & comics</span>
+                </a>
+                <a href="https://www.webtoons.com/en/" target="_blank" rel="noopener noreferrer" class="reading-card">
+                    <strong>WEBTOON</strong>
+                    <span>Binge manhwa & webcomics</span>
+                </a>
+                <a href="https://m.wcostream.tv/" target="_blank" rel="noopener noreferrer" class="reading-card">
+                    <strong>Wcostream</strong>
+                    <span>Watch anime & animated series</span>
+                </a>
+                <a href="https://cineby.tech/" target="_blank" rel="noopener noreferrer" class="reading-card">
+                    <strong>Cineby</strong>
+                    <span>Watch movies & TV shows</span>
+                </a>
+            </div>
+        </section>
+
     </main>
 
     <footer>

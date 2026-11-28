@@ -1185,3 +1185,317 @@ header p {
   padding-top: 0.65rem;
   border-top: 1px solid var(--border-color);
 }
+
+/* Part 16: Interactive Sudoku Board, Score Bar & Manga/Anime Escape Hatch */
+#sudoku-escape,
+#reading-escape {
+  border: 2px solid var(--baby-blue);
+  display: grid;
+  gap: 1rem;
+}
+
+.sudoku-stats-bar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: var(--baby-blue-soft);
+  border: 1.5px solid var(--baby-blue);
+  border-radius: 14px;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.92rem;
+  color: var(--text-main);
+}
+
+.sudoku-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.sudoku-toolbar label {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+#sudoku-difficulty {
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  border: 1.5px solid var(--baby-blue-dark);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+}
+
+.sudoku-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  width: 100%;
+  max-width: 390px;
+  margin-inline: auto;
+  border: 2.5px solid var(--text-main);
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.sudoku-cell {
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--border-color);
+  background-color: #ffffff;
+  font-family: inherit;
+  font-size: clamp(0.95rem, 3.8vw, 1.2rem);
+  font-weight: 700;
+  color: var(--text-main);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.sudoku-cell.box-right {
+  border-right: 2.5px solid var(--text-main);
+}
+
+.sudoku-cell.box-bottom {
+  border-bottom: 2.5px solid var(--text-main);
+}
+
+.sudoku-cell.given {
+  background-color: var(--baby-blue-soft);
+  color: var(--text-main);
+}
+
+.sudoku-cell.editable {
+  color: #2563eb;
+}
+
+.sudoku-cell.selected {
+  background-color: #fef3c7;
+  outline: 2px solid #f59e0b;
+  outline-offset: -2px;
+}
+
+.sudoku-cell.correct {
+  background-color: var(--green-bg);
+  color: var(--green-text);
+}
+
+.sudoku-cell.wrong {
+  background-color: var(--red-bg);
+  color: var(--red-text);
+}
+
+.sudoku-numpad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.45rem;
+  max-width: 390px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.numpad-btn {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  border: 1.5px solid var(--baby-blue);
+  border-radius: 12px;
+  padding: 0.6rem 0.25rem;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.numpad-btn:hover {
+  background-color: var(--baby-blue-soft);
+  transform: translateY(-1px);
+}
+
+.erase-btn {
+  background-color: var(--red-bg);
+  color: var(--red-text);
+  border-color: #fca5a5;
+  font-size: 0.85rem;
+}
+
+.sudoku-actions {
+  justify-content: center;
+}
+
+#sudoku-status {
+  text-align: center;
+}
+
+.reading-links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.reading-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  background-color: var(--baby-blue-soft);
+  border: 1.5px solid var(--baby-blue);
+  border-radius: 16px;
+  padding: 0.95rem 1.1rem;
+  text-decoration: none;
+  color: var(--text-main);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.reading-card:hover {
+  background-color: #d0ebfa;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(90, 178, 222, 0.25);
+}
+
+.reading-card strong {
+  font-size: 1.02rem;
+  color: var(--text-main);
+}
+
+.reading-card span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.reading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+  background-color: var(--baby-blue-soft);
+  border: 1.5px solid var(--baby-blue);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  text-decoration: none;
+  color: var(--text-main);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* Mobile Centering Polish for Brain Dump & Doodle Pad */
+#private-outlet .outlet-block {
+  text-align: center;
+}
+
+#private-outlet .title-input-row {
+  grid-template-columns: 1fr;
+}
+
+#private-outlet .title-input-row > div {
+  justify-items: center;
+}
+
+#private-outlet .auto-name-btn,
+#private-outlet #auto-note-title-btn,
+#private-outlet #auto-doodle-title-btn {
+  justify-self: center;
+}
+
+#private-outlet .color-swatches {
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+#private-outlet .outlet-actions,
+#private-outlet .saved-item-actions {
+  justify-content: center;
+}
+
+/* Part 17: Uniform Pastel Quick-Jump Grid Under Countdown */
+html {
+  scroll-behavior: smooth;
+}
+
+.quick-jump-wrapper {
+  margin-top: 1.15rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border-color);
+  display: grid;
+  gap: 0.6rem;
+}
+
+.quick-jump-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.quick-jump-nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+@media (min-width: 520px) {
+  .quick-jump-nav {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.jump-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.45rem 0.5rem;
+  font-size: clamp(0.76rem, 3.2vw, 0.85rem);
+  font-weight: 700;
+  border: 1.5px solid;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+
+.jump-pill:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.96);
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.1);
+}
+
+.pill-blue {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border-color: #7dd3fc;
+}
+
+.pill-lavender {
+  background-color: #f3e8ff;
+  color: #6b21a8;
+  border-color: #d8b4fe;
+}
+
+.pill-mint {
+  background-color: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.pill-pink {
+  background-color: #fce7f3;
+  color: #9d174d;
+  border-color: #f9a8d4;
+}
+
+.pill-amber {
+  background-color: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.pill-teal {
+  background-color: #ccfbf1;
+  color: #115e59;
+  border-color: #5eead4;
+}

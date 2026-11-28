@@ -709,3 +709,220 @@ if (canvas) {
     doodlesStatus.textContent = "Pad cleared.";
   });
 }
+
+// 7. Interactive 9x9 Sudoku Distraction Game + Saved Score, Timer & Hint
+const sudokuGridEl = document.getElementById("sudoku-grid");
+const difficultySelect = document.getElementById("sudoku-difficulty");
+const newSudokuBtn = document.getElementById("new-sudoku-btn");
+const checkSudokuBtn = document.getElementById("check-sudoku-btn");
+const hintSudokuBtn = document.getElementById("hint-sudoku-btn");
+const resetSudokuBtn = document.getElementById("reset-sudoku-btn");
+const sudokuStatusEl = document.getElementById("sudoku-status");
+const solvedCountEl = document.getElementById("sudoku-solved-count");
+const sudokuTimerEl = document.getElementById("sudoku-timer");
+const numpadBtns = document.querySelectorAll(".numpad-btn");
+
+if (sudokuGridEl) {
+  const SUDOKU_SCORE_KEY = "irrefutableSudokuSolved";
+  let puzzlesSolved = Number(localStorage.getItem(SUDOKU_SCORE_KEY)) || 0;
+  solvedCountEl.textContent = String(puzzlesSolved);
+
+  let solutionBoard = [];
+  let initialBoard = [];
+  let currentBoard = [];
+  let selectedCell = null;
+  let boardAlreadyCounted = false;
+  let elapsedSeconds = 0;
+  let sudokuInterval = null;
+
+  function startSudokuTimer() {
+    clearInterval(sudokuInterval);
+    elapsedSeconds = 0;
+    sudokuTimerEl.textContent = "00:00";
+    sudokuInterval = setInterval(() => {
+      elapsedSeconds++;
+      const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, "0");
+      const secs = String(elapsedSeconds % 60).padStart(2, "0");
+      sudokuTimerEl.textContent = `${mins}:${secs}`;
+    }, 1000);
+  }
+
+  function generateSolvedBoard() {
+    const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+    const nums = shuffle(Array.from({ length: 9 }, (_, i) => i + 1));
+    const bands = Array.from({ length: 3 }, (_, i) => i);
+
+    const rows = shuffle(bands).flatMap((g) => shuffle(bands).map((r) => g * 3 + r));
+    const cols = shuffle(bands).flatMap((g) => shuffle(bands).map((c) => g * 3 + c));
+
+    const pattern = (r, c) => (3 * (r % 3) + Math.floor(r / 3) + c) % 9;
+    return rows.map((r) => cols.map((c) => nums[pattern(r, c)]));
+  }
+
+  function createPuzzle(difficulty) {
+    solutionBoard = generateSolvedBoard();
+    initialBoard = solutionBoard.map((row) => [...row]);
+
+    const blanks = difficulty === "hard" ? 50 : difficulty === "medium" ? 40 : 30;
+    let removed = 0;
+
+    while (removed < blanks) {
+      const r = Math.floor(Math.random() * 9);
+      const c = Math.floor(Math.random() * 9);
+      if (initialBoard[r][c] !== 0) {
+        initialBoard[r][c] = 0;
+        removed++;
+      }
+    }
+
+    currentBoard = initialBoard.map((row) => [...row]);
+    selectedCell = null;
+    boardAlreadyCounted = false;
+    sudokuStatusEl.textContent = "";
+    startSudokuTimer();
+    renderBoard();
+  }
+
+  function renderBoard(showErrors = false) {
+    sudokuGridEl.replaceChildren();
+
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "sudoku-cell";
+        if ((c + 1) % 3 === 0 && c < 8) cell.classList.add("box-right");
+        if ((r + 1) % 3 === 0 && r < 8) cell.classList.add("box-bottom");
+
+        const isGiven = initialBoard[r][c] !== 0;
+        const val = currentBoard[r][c];
+
+        if (isGiven) {
+          cell.classList.add("given");
+          cell.textContent = String(val);
+        } else {
+          cell.classList.add("editable");
+          cell.textContent = val === 0 ? "" : String(val);
+
+          if (showErrors && val !== 0) {
+            cell.classList.add(val === solutionBoard[r][c] ? "correct" : "wrong");
+          }
+        }
+
+        if (selectedCell && selectedCell.r === r && selectedCell.c === c) {
+          cell.classList.add("selected");
+        }
+
+        cell.addEventListener("click", () => {
+          selectedCell = { r, c };
+          renderBoard(false);
+        });
+
+        sudokuGridEl.appendChild(cell);
+      }
+    }
+  }
+
+  function enterNumber(num) {
+    if (!selectedCell) {
+      sudokuStatusEl.textContent = "Tap an empty square on the board first.";
+      return;
+    }
+    const { r, c } = selectedCell;
+    if (initialBoard[r][c] !== 0) {
+      sudokuStatusEl.textContent = "That starting number is locked.";
+      return;
+    }
+    currentBoard[r][c] = num;
+    sudokuStatusEl.textContent = "";
+    renderBoard(false);
+  }
+
+  numpadBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      enterNumber(Number(btn.dataset.num));
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!selectedCell || document.activeElement?.matches("input, textarea")) return;
+    if (e.key >= "1" && e.key <= "9") {
+      enterNumber(Number(e.key));
+    } else if (e.key === "Backspace" || e.key === "Delete" || e.key === "0") {
+      enterNumber(0);
+    }
+  });
+
+  newSudokuBtn.addEventListener("click", () => {
+    createPuzzle(difficultySelect.value);
+  });
+
+  hintSudokuBtn.addEventListener("click", () => {
+    if (selectedCell && initialBoard[selectedCell.r][selectedCell.c] === 0 && currentBoard[selectedCell.r][selectedCell.c] !== solutionBoard[selectedCell.r][selectedCell.c]) {
+      const { r, c } = selectedCell;
+      currentBoard[r][c] = solutionBoard[r][c];
+      sudokuStatusEl.textContent = "Hint filled in!";
+      renderBoard(false);
+      return;
+    }
+
+    const emptyCells = [];
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        if (currentBoard[r][c] !== solutionBoard[r][c]) {
+          emptyCells.push({ r, c });
+        }
+      }
+    }
+
+    if (!emptyCells.length) {
+      sudokuStatusEl.textContent = "Board is already complete—hit Check Board!";
+      return;
+    }
+
+    const pick = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+    selectedCell = pick;
+    currentBoard[pick.r][pick.c] = solutionBoard[pick.r][pick.c];
+    sudokuStatusEl.textContent = "Hint filled in!";
+    renderBoard(false);
+  });
+
+  resetSudokuBtn.addEventListener("click", () => {
+    currentBoard = initialBoard.map((row) => [...row]);
+    selectedCell = null;
+    sudokuStatusEl.textContent = "Board reset to starting numbers.";
+    renderBoard(false);
+  });
+
+  checkSudokuBtn.addEventListener("click", () => {
+    let hasEmpty = false;
+    let hasWrong = false;
+
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        if (currentBoard[r][c] === 0) hasEmpty = true;
+        else if (currentBoard[r][c] !== solutionBoard[r][c]) hasWrong = true;
+      }
+    }
+
+    renderBoard(true);
+
+    if (!hasEmpty && !hasWrong) {
+      clearInterval(sudokuInterval);
+      if (!boardAlreadyCounted) {
+        boardAlreadyCounted = true;
+        puzzlesSolved++;
+        localStorage.setItem(SUDOKU_SCORE_KEY, String(puzzlesSolved));
+        solvedCountEl.textContent = String(puzzlesSolved);
+      }
+      sudokuStatusEl.textContent = `Solved in ${sudokuTimerEl.textContent}! Total solved: ${puzzlesSolved}!`;
+    } else if (hasWrong) {
+      sudokuStatusEl.textContent = "Red squares have a mistake—keep going!";
+    } else {
+      sudokuStatusEl.textContent = "Looking good so far! Keep filling in the empty squares.";
+    }
+  });
+
+  createPuzzle("easy");
+}
+
