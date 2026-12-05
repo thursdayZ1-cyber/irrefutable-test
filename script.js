@@ -64,71 +64,6 @@ function triggerDontDrop() {
   });
 }
 
-const pauseMessages = [
-  {
-    body: "You already reached out several times: planning hangouts, discussing locations, and sending follow-up texts. He has too much information to be scared to reach out. Texting first right now only lowers your standards.",
-    btn: "I'll Hold the Line"
-  },
-  {
-    body: "If he wanted to talk to you or lock in Friday's plans, he already has your number and plenty to go off of. Protect your peace and let his actions speak.",
-    btn: "Standards Stay High"
-  },
-  {
-    body: "You are busy, driven, and building real things with your life. Do not pause your momentum to chase someone who hasn't matched your effort once.",
-    btn: "Not Folding Today"
-  },
-  {
-    body: "Silence is already giving you an answer. Double texting won't make someone care. It only hands over energy they haven't earned.",
-    btn: "Silence Is My Answer"
-  },
-  {
-    body: "Remember: you put in the travel effort last time and kept the conversation alive. If he can't send one real text on his own, he isn't ready for you.",
-    btn: "I Deserve Real Effort"
-  },
-  {
-    body: "Put the phone down, hit Play Calm Music, and go enjoy your evening. Future you on Friday, December 4th will be so proud you didn't break.",
-    btn: "Keeping My Streak"
-  },
-  {
-    body: "No mental gymnastics, no 'just checking in' texts, and no excuses for him. If he's interested, he will step up properly.",
-    btn: "Standing on Business"
-  },
-  {
-    body: "You are the catch. Never forget that. Keep your crown straight and let him come to you with real intention or not at all.",
-    btn: "Keep thy Crown High"
-  },
-  {
-    body: "Do not let low-effort silence pull you off course. Protect your peace and choose to live in paradise instead of chasing someone who isn't trying.",
-    btn: "Live in Paradise"
-  },
-  {
-    body: "You already know how this goes when you lower your standards for zero effort. Put the phone down and say no to this.",
-    btn: "Say No to This"
-  },
-    {
-    body: "If he wanted to see you on Friday, he would be planning it right now instead of leaving you guessing.",
-    btn: "Wait For It"
-  },
-  {
-    body: "Sending a 'hey' right now only resets the clock and lowers the bar. Keep your streak alive and leave the ball in his court.",
-    btn: "Leave It in His Court"
-  },
-  {
-    body: "Put your phone in another room for 10 minutes and let the urge pass. You already know you'll be glad you waited.",
-    btn: "Putting the Phone Down"
-  },
-  {
-    body: "You already showed up, traveled, and kept things moving. Now it's his turn to prove he actually wants to be here.",
-    btn: "His Turn Now"
-  },
-  {
-    body: "You're just bored or overthinking right now. Don't mistake a random urge to text for him actually earning your time.",
-    btn: "Not Texting First"
-  }
-];
-
-const modalText = urgeModal.querySelector("p");
-
 const urgeCountdownEl = document.getElementById("urge-countdown");
 const startUrgeTimerBtn = document.getElementById("start-urge-timer-btn");
 let urgeTimerInterval = null;
@@ -163,9 +98,7 @@ startUrgeTimerBtn.addEventListener("click", () => {
 });
 
 urgeBtn.addEventListener("click", () => {
-  const randomPick = pauseMessages[Math.floor(Math.random() * pauseMessages.length)];
-  modalText.textContent = randomPick.body;
-  closeModalBtn.textContent = randomPick.btn;
+  closeModalBtn.textContent = "Got It";
   resetUrgeTimer();
 
   urgeModal.showModal();
@@ -181,29 +114,7 @@ closeModalBtn.addEventListener("click", () => {
 const checkboxes = document.querySelectorAll('#nightly-check-in-tracker input[type="checkbox"]');
 const savedProgress = JSON.parse(localStorage.getItem("irrefutableCheckins")) || {};
 
-const hypeMessages = [
-  "Good job!", "You did well!", "Proud of you!", "I believe in you!",
-  "Almost there!", "You are the catch!", "Another day, another slay!",
-  "Standards maintained!", "Self-respect looks good on you!", "Zero crumbs accepted!",
-  "Main character energy!", "Unbothered and thriving!", "Peace protected!",
-  "You deserve real effort!", "Leveling up daily!", "No chasing, ever!",
-  "Queen behavior!", "You stood on business!", "Healing in real time!",
-  "Too busy winning!", "Protected your energy!", "Look at that discipline!",
-  "High standards only!", "You chose yourself today!", "Not folding under pressure!",
-  "Grace and self-control!", "Future you is thanking you!", "Pure willpower!",
-  "Unmatched self-worth!", "Keeping your crown straight!", "One step closer to Friday!",
-  "Strength looks effortless on you!", "You didn't settle!", "Calm, cool, collected!",
-  "Masterclass in patience!", "You set the bar!", "Big win tonight!", "Irrefutable strength!"
-];
 
-const badgeColors = [
-  { bg: "#e0f2fe", text: "#0369a1" },
-  { bg: "#f3e8ff", text: "#6b21a8" },
-  { bg: "#dcfce7", text: "#166534" },
-  { bg: "#fce7f3", text: "#9d174d" },
-  { bg: "#ffedd5", text: "#9a3412" },
-  { bg: "#fef9c3", text: "#854d0e" }
-];
 
 const confettiColors = ["#89cff0", "#5ab2de", "#c084fc", "#4ade80", "#fb7185", "#facc15"];
 
@@ -235,11 +146,11 @@ function launchCelebration(dayNumber) {
 
   const headline = document.createElement("h2");
   headline.className = "celebration-headline";
-  const words = ["DAY", `${dayNumber}`, "COMPLETE!!!"];
+  const words = ["Day", `${dayNumber}`, "Logged"];
   words.forEach((word, idx) => {
     const span = document.createElement("span");
     span.textContent = word;
-    span.style.animationDelay = `${idx * 0.45}s`;
+    span.style.animationDelay = `${idx * 0.25}s`;
     headline.appendChild(span);
   });
 
@@ -253,58 +164,16 @@ function launchCelebration(dayNumber) {
   document.body.appendChild(overlay);
 
   setTimeout(() => {
-    spawnConfettiBurst(overlay, 80);
-    setTimeout(() => spawnConfettiBurst(overlay, 80), 3500);
-    setTimeout(() => spawnConfettiBurst(overlay, 80), 7000);
-
-    // 24 non-overlapping grid slots (3 columns x 8 rows on mobile, 4 x 6 on desktop)
-    const isMobile = window.innerWidth < 640;
-    const cols = isMobile ? 2 : 4;
-    const rows = isMobile ? 6 : 6;
-    const totalSlots = cols * rows;
-
-    const slots = [];
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        slots.push({ r, c });
-      }
-    }
-
-    // Shuffle slots & messages so they pop in randomly across the screen without overlapping
-    slots.sort(() => 0.5 - Math.random());
-    const shuffledMsgs = [...hypeMessages].sort(() => 0.5 - Math.random()).slice(0, totalSlots);
-
-    shuffledMsgs.forEach((msg, index) => {
-      setTimeout(() => {
-        const slot = slots[index];
-        const badge = document.createElement("div");
-        const palette = badgeColors[index % badgeColors.length];
-
-        const cellWidth = 84 / cols;
-        const cellHeight = 52 / rows;
-        const leftPct = 8 + slot.c * cellWidth + cellWidth / 2 + (Math.random() - 0.5) * 3;
-        const topPct = 28 + slot.r * cellHeight + cellHeight / 2 + (Math.random() - 0.5) * 2;
-
-        badge.className = "hype-pop";
-        badge.textContent = msg;
-        badge.style.backgroundColor = palette.bg;
-        badge.style.color = palette.text;
-        badge.style.borderColor = palette.text;
-        badge.style.left = `${leftPct}%`;
-        badge.style.top = `${topPct}%`;
-        badge.style.transform = `translate(-50%, -50%) rotate(${(Math.random() - 0.5) * 8}deg)`;
-
-        overlay.appendChild(badge);
-      }, index * 380);
-    });
-  }, 1500);
+    spawnConfettiBurst(overlay, 50);
+  }, 600);
 
   setTimeout(() => {
     if (document.body.contains(overlay)) {
       overlay.remove();
     }
-  }, 15500);
+  }, 4500);
 }
+
 
 
 const todayObj = new Date();
